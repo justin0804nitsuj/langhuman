@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 懶人架伺服器神器 - 官方使用指南</title>
+    <style>
+        :root {
+            --bg-color: #18181c;
+            --container-bg: #23232a;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a5;
+            --accent-color: #5865F2; /* Discord 色系點綴 */
+            --success-color: #4caf50;
+            --border-color: #353540;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--container-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1em;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: var(--container-bg);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .section h2 {
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .step-box {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-left: 4px solid var(--success-color);
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .step-box h3 {
+            margin-top: 0;
+            color: var(--success-color);
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card h4 {
+            margin-top: 0;
+            color: #dcdcdc;
+            font-size: 1.2em;
+        }
+
+        code {
+            background-color: #121212;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #ffb86c;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Minecraft 懶人架伺服器神器</h1>
+        <p>一鍵部署高效能 PaperMC 伺服器，內建自動優化與 Discord 連動</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="section" id="quick-start">
+            <h2>🚀 快速入門：只要兩步即可開服</h2>
+            <p>不需要複雜的指令碼與環境設定，跟著以下步驟立即啟動你的伺服器：</p>
+            
+            <div class="step-box">
+                <h3>步驟一：建立工作資料夾</h3>
+                <p>在桌面上建立一個新資料夾（名稱任意，例如：<code>123</code> 或 <code>MyServer</code>）。將下載解壓縮後的執行檔（.exe）放入該資料夾中。</p>
+            </div>
+
+            <div class="step-box">
+                <h3>步驟二：啟動並自動初始化</h3>
+                <p>雙擊開啟執行檔。程式啟動後，會自動在同目錄下生成兩個重要資料夾：</p>
+                <ul>
+                    <li><code>Server</code>：伺服器主體，存放核心、設定檔與世界地圖。</li>
+                    <li><code>Backups</code>：自動備份存放區，保護你的世界心血。</li>
+                </ul>
+            </div>
+            <p>設定好面板上的記憶體與版本後，點擊「啟動」即可開始遊玩！</p>
+        </div>
+
+        <div class="section" id="features">
+            <h2>⚙️ 核心功能詳解</h2>
+            <div class="grid-features">
+                
+                <div class="feature-card">
+                    <h4>📂 自訂世界地圖 (World)</h4>
+                    <p>不想重頭玩？進入 <code>Server</code> 資料夾，找到名為 <code>world</code> 的資料夾。將你下載的單人世界或舊伺服器地圖更名為 <code>world</code> 並直接覆蓋進去，下次啟動就會變成你專屬的世界！</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📦 一鍵安全備份 (Backups)</h4>
+                    <p>點擊介面上的「世界備份」按鈕，程式會先自動安全存檔，接著打包整個世界資料，並以「日期時間」命名生成 <code>.zip</code> 壓縮檔，存放在 <code>Backups</code> 資料夾中，隨時可以還原防雷。</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>⚡ PaperMC 與 Aikar's Flags 優化</h4>
+                    <p>告別卡頓！程式會自動連線下載指定版本的最高效能 <strong>PaperMC 核心</strong>，並在背景自動套用著名的 <strong>Aikar's Flags</strong> Java 垃圾回收優化參數。只需調整記憶體下拉選單，其餘底層運算全自動處理。</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🗺️ Chunky 自動區塊預生成</h4>
+                    <p>玩家跑圖伺服器就崩潰？啟動時程式會自動向 Modrinth 請求並安裝最新版 <strong>Chunky</strong> 插件。你可以在指令框輸入 <code>/chunky start</code> 提早算好地圖，大幅降低伺服器 CPU 負載。</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔔 Discord Webhook 狀態推播</h4>
+                    <p>在介面貼上你的 Discord Webhook 網址，伺服器的<strong>啟動、關閉、崩潰</strong>，甚至<strong>玩家的上線與離線記錄</strong>，都會自動推播到你的 Discord 頻道，隨時掌握伺服器動態。</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛡️ 崩潰防護與安全模式</h4>
+                    <p>若遇到世界損毀或 Datapack 不相容導致伺服器崩潰，程式會跳出警告視窗，讓你選擇「Safe Mode 重新啟動」或自動「隔離舊世界並建立新世界」。勾選「崩潰自動重啟」更能達成無人值守營運。</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section" id="config-guide">
+            <h2>🛠️ 介面參數設定指南</h2>
+            <p>透過圖形化介面，你可以直接修改伺服器的底層設定（<code>server.properties</code>），存檔關閉時會自動記憶你的偏好設定：</p>
+            <ul>
+                <li><strong>正版驗證：</strong> 關閉後允許離線版玩家加入（預設開啟）。</li>
+                <li><strong>遊戲模式與難度：</strong> 提供生存、創造等模式切換。</li>
+                <li><strong>最大玩家數與 MOTD：</strong> 設定伺服器人數上限，以及顯示在多人遊戲列表的伺服器標語。</li>
+                <li><strong>自訂伺服器 Icon：</strong> 點擊按鈕選擇一張 <code>64x64</code> 的 PNG 圖片，程式會自動轉換為 <code>server-icon.png</code> 顯示在客戶端。</li>
+                <li><strong>指令智慧提示：</strong> 下方文字框支援常見指令與 Chunky 預生成指令提示，輸入 <code>/</code> 即可透過鍵盤上下鍵快速輸入，點擊 Enter 立即送出至伺服器終端機。</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Copyright &copy; 2026 Minecraft 懶人架伺服器神器. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
